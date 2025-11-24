@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+</head>
+<script src="https://kit.fontawesome.com/07d02e4f6b.js" crossorigin="anonymous"></script>
+
+<body style="background-color:lightblue;">
+
+  <div style="width: 500px; height: 150px; margin-top: 180px; margin-left: 390px; margin-right: 300px; padding: 20px; text-align: center; background-color: rgb(85, 97, 201); padding-top: 80px;">
+    <label for="text" style="font-size: xx-large;">ToDo List!</label>
+    <div>
+      <input type="text" id="text" name="">
+      <button id="add-btn"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <ul id="list" style="list-style-type: none; padding: 0;">
+    </ul>
+  </div>
+
+  <script>
+    let ka = document.querySelector("#text"); 
+    let armant = document.querySelector("#add-btn"); 
+    let armang = document.querySelector("#list"); 
+
+    armant.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      if (ka.value.trim() === "") { 
+        alert("please enter text");
+        return;
+      }
+
+      // 1. Create the new list item (li) and a span for the text
+      const newItem = document.createElement("li");
+      const itemText = document.createElement("span");
+      itemText.textContent = ka.value;
+      newItem.appendChild(itemText);
+      
+      // Add basic styling to the list item to look like the image
+      newItem.style.backgroundColor = "rgb(227, 228, 233)";
+      newItem.style.padding = "10px";
+      newItem.style.marginBottom = "5px";
+      newItem.style.display = "flex";
+      newItem.style.justifyContent = "space-between"; // Pushes text left, buttons right
+      newItem.style.alignItems = "center";
+
+      // 2. Create a container div for the buttons
+      const buttonContainer = document.createElement("div");
+
+      // 3. Create the Green (Checkmark) Button
+      const completeButton = document.createElement("button");
+      completeButton.style.backgroundColor = "rgb(50, 205, 50)"; // Green color
+      completeButton.style.border = "none";
+      completeButton.style.marginRight = "5px";
+      completeButton.innerHTML = '<i class="fa-solid fa-check"></i>';
+      
+      completeButton.addEventListener("click", () => {
+          // Action: Mark item as complete (e.g., strike through text)
+          itemText.style.textDecoration = "line-through";
+      });
+
+      // 4. Create the Yellow (Bookmark) Button
+      const bookmarkButton = document.createElement("button");
+      bookmarkButton.style.backgroundColor = "rgb(255, 165, 0)"; // Orange/Yellow color
+      bookmarkButton.style.border = "none";
+      bookmarkButton.style.marginRight = "5px";
+      bookmarkButton.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+      
+      bookmarkButton.addEventListener("click", () => {
+          // Action: You define what bookmarking does (e.g., change color, move to top)
+          alert("Rayhan mahmud");
+      });
+
+      // 5. Create the Red (Trash/Delete) Button
+      const deleteButton = document.createElement("button");
+      deleteButton.style.backgroundColor = "rgb(247, 29, 14)"; // Red color
+      deleteButton.style.border = "none";
+      deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i>';
+      
+      deleteButton.addEventListener("click", () => {
+          // Action: Remove the entire list item
+          newItem.remove(); 
+      });
+
+      // 6. Assemble the buttons into the container
+      buttonContainer.appendChild(completeButton);
+      buttonContainer.appendChild(bookmarkButton);
+      buttonContainer.appendChild(deleteButton);
+      
+      // 7. Add the button container to the list item
+      newItem.appendChild(buttonContainer);
+
+      // 8. Add the fully constructed list item to the UL
+      armang.appendChild(newItem);
+      
+      // Clear the input box
+      ka.value = "";
+      ka.focus(); 
+    });
+  </script>
+</body>
+
+</body>
+</html>
+
+

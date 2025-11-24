@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/07d02e4f6b.js" crossorigin="anonymous"></script>
+</head>
+<body style="background-color: rgb(199, 196, 37);">
+    <div style="width: 500px; height: 250px; margin-top: 180px; margin-left: 390px; margin-right: 300px; padding: 20px; text-align: center; background-color: rgb(184, 79, 161); padding-top: 20px;">
+        <h1>To-do list</h1>
+        <p>0 Total, 0 Completed, 0 Pending</p>
+
+         <div>
+    <input type="text" id="rayhan">
+    <button id="add-btn">Add</button>
+    </div>
+
+    <table style="width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;">
+    <thead>
+        <tr>
+            <th>Task</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+    <ul id="list2" style="list-style-type: none; padding: 0;">
+
+    </ul>
+    </div>
+
+    <script>
+        let arman = document.querySelector("#rayhan");
+         let arman1 = document.querySelector("#add-btn");
+         let arman2 = document.querySelector("#list2");
+
+         arman1.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if(arman.value.trim() === ""){
+                alert("please put something");
+                return;
+            }
+
+            const neli = document.createElement("li");
+            const neli1 = document.createElement("span");
+            neli1.textContent = arman.value;
+            neli.appendChild(neli1);
+
+
+      neli.style.padding = "10px";
+      neli.style.marginBottom = "5px";
+      neli.style.display = "flex";
+      neli.style.justifyContent = "space-between";
+      neli.style.alignItems = "center";
+
+
+            let newdiv = document.createElement("div");
+
+            let greenbtn = document.createElement("button");
+            greenbtn.style.backgroundColor = "rgb(50, 205, 50)"; 
+      greenbtn.style.border = "none";
+      greenbtn.style.marginRight = "5px";
+      greenbtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+      greenbtn.addEventListener("click", ()=>{
+            neli1.style.textDecoration = "line-through";
+      });
+
+      let greenbtn2 = document.createElement("button");
+      greenbtn2.style.backgroundColor = "rgb(255, 0, 0)";
+      greenbtn2.style.border = "none";
+      greenbtn2.innerHTML = '<i class="fa-solid fa-bell"></i>';
+      greenbtn2.addEventListener("click", ()=>{
+      alert("bookmarked");
+         });
+
+
+let greenbtn3 = document.createElement("button");
+      greenbtn3.style.backgroundColor = "rgb(255, 13, 23)";
+        greenbtn3.style.border = "none";
+      greenbtn3.innerHTML = '<i class="fa-solid fa-trash-can-arrow-up"></i>';
+      greenbtn3.addEventListener("click", ()=>{
+        neli.remove();
+});
+
+        newdiv.appendChild(greenbtn);
+        newdiv.appendChild(greenbtn2);  
+        newdiv.appendChild(greenbtn3);
+neli.appendChild(newdiv);
+
+arman2.appendChild(neli);
+
+arman.value = "";
+arman.focus();
+
+          });
+    </script>
+</body>
+</html>
